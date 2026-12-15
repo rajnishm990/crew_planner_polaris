@@ -19,5 +19,5 @@ class Plan(TypedDict):
     status: str 
 
 
-TimeTable = dict[str, Leg]
-Porposals = dict[str , list[str]]
+Timetable = dict[str, Leg]
+Proposals = dict[str , list[str]]

@@ -1,12 +1,12 @@
 from dataclasses import replace 
 from itertools import combinations 
 
-from .models import Leg , Plan , Porposals, TimeTable 
+from .models import Leg , Plan , Proposals, Timetable 
 from .rules import MAX_CREWS, Duty , evaluate_duty 
 from .validator import validation_errors 
 
 
-def choose_duty(legs: TimeTable, proposals: Porposals) -> tuple[Duty, ...]:
+def choose_duty(legs: Timetable, proposals: Proposals) -> tuple[Duty, ...]:
     legal = []
     for duty_id in sorted(proposals):
         duty = evaluate_duty(duty_id, proposals[duty_id], legs)
@@ -29,7 +29,7 @@ def choose_duty(legs: TimeTable, proposals: Porposals) -> tuple[Duty, ...]:
     return best 
 
 
-def plan_snapshot(snapshot: str , legs: TimeTable, proposals: Porposals) -> Plan:
+def plan_snapshot(snapshot: str , legs: Timetable, proposals: Proposals) -> Plan:
     chosen = choose_duty(legs ,proposals)
     covered = {leg_id for duty in chosen for leg_id in duty.leg_ids}
     uncovered = sorted(set(legs) - covered)

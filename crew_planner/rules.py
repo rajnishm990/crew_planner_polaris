@@ -1,6 +1,6 @@
 from dataclasses import dataclass 
 
-from .models import TimeTable 
+from .models import Timetable 
 
 #assgnment specific rules 
 MAX_CREWS = 2
@@ -16,7 +16,7 @@ class Duty:
     waiting: int 
 
 
-def evaluate_duty(duty_id: str , leg_ids: list[str], legs: TimeTable) -> Duty | None:
+def evaluate_duty(duty_id: str , leg_ids: list[str], legs: Timetable) -> Duty | None:
     if not 1 <= len(leg_ids) <= MAX_LEGS_PER_DUTY:
         return None 
     if len(set(leg_ids))!= len(leg_ids) or any(i not in legs for i in leg_ids):
