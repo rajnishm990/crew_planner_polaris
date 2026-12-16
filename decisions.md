@@ -3,16 +3,16 @@
 
 This happens in `choose_duty()` function in `crew_planner/planner.py` . I went with exhaustive search or brute force 
 
-1. EVery proposal goes through `evaluate_duty()` (`rules.py`), which cehcks leg count , station match , the 15 minute connection and 90 minut total limit . Illegal duties are dropped
+1. EVery proposal goes through `evaluate_duties()` (`rules.py`), which cehcks leg count , station match , the 15 minute connection and 90 minut total limit . Illegal duties are dropped
 
 2. I then Try every single duty and every pair of legal duties . Pairs that share a leg are skipped
   
-3. Each option gets a score , `(legs covered , -crew covered , -total waiting)`. Python compares tuples left to right, so this is the same order as the rules i.e most legs first , then fewer crews and then least waiting .
+3. Each option gets a score , `(legs covered , -crew covered , -total waiting)`. Python compares tuples left to right, so this is the same order as the rules i.e most legs first , then fewer crews and then least waiting . 
 
 
 With 12 proposals that is 1 empty plan + 12 Singles + 66 pairs = 79 options at most , so there is nothing to gain from over optimzing here .
 
-It can't miss a better plan because every allowed choice (zero , one or two legal duties ) is actually scored . On a full tie the first one is found is kept and since duty IDs are sorted the output is the same on every run.
+It can't miss a better plan because every allowed feasible choice (zero , one or two legal duties ) is actually scored (Only if it passes non overlapping rule). On a full tie the first one is found is kept and since duty IDs are sorted the output is the same on every run.
 
 `test_random_small_cases_against_independent_oracle` checks this on 300 random cases against a separate scorer written inside the test. `test_longest_duty_first_loses_coverage` shows a case where picking the longest duty first would give the wrong answer.
 
